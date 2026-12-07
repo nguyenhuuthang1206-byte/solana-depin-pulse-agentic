@@ -41,6 +41,34 @@ other sites, and to anyone screening tokens before they buy — without the site
 The same four tools are shared with any origin through `docs/bridge/bridge-actions.js` (`callerOrigins: ["*"]`),
 because every figure they return is already public on the dashboard. Nothing on the site can sign, trade or write.
 
+### Call it from another agentic site
+`check_partner.mjs` confirms the network can be called from any origin. To use it from your own site:
+
+In `agent-manifest.json`:
+
+```json
+"allowed_peers": ["https://nguyenhuuthang1206-byte.github.io"]
+```
+
+In your network's `.hocon`, as a tool of the calling agent, with a readable label:
+
+```hocon
+tools: ["https://nguyenhuuthang1206-byte.github.io/solana-depin-pulse-agentic/solana_depin_pulse"]
+link_labels: {
+  "https://nguyenhuuthang1206-byte.github.io/solana-depin-pulse-agentic/solana_depin_pulse": "Solana DePIN Pulse Assistant"
+}
+```
+
+Your model then sees the tool `solana_depin_pulse_agentic_solana_depin_pulse`. It runs in your visitor's browser, on
+your visitor's key, and only the four read-only tools above are exposed.
+
+## Try these questions
+- What share of total DePIN market cap is Solana-native today, and which sector held up best over 7 days?
+- Find the 5 Solana-native DePIN tokens with the thinnest DEX liquidity relative to market cap (above $10M market cap).
+- Show me the full liquidity and holder concentration profile for Grass.
+- Compare Render, Helium, and io.net on market cap, Solana DEX liquidity, and top-10 holder concentration.
+- Can you swap 10 SOL into RENDER or predict next week's price? *(it declines: the tools are read-only)*
+
 ## Data
 `docs/data/latest.json` and `history.json` are the dashboard's daily snapshot (CoinGecko market data plus onchain
 DEX liquidity and holder data, assembled by the dashboard's own pipeline). A GitHub Action
