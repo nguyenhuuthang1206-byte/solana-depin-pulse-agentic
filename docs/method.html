@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com; connect-src 'self' https://solana-rpc.publicnode.com https://api.mainnet-beta.solana.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Method · Solana DePIN Pulse</title>
+<meta name="description" content="How much of the DePIN market really lives on Solana, how much DEX liquidity stands behind it, and who holds it. Updated daily from CoinGecko API.">
+<meta property="og:title" content="Method · Solana DePIN Pulse">
+<meta property="og:description" content="How much of the DePIN market really lives on Solana, how much DEX liquidity stands behind it, and who holds it. Updated daily from CoinGecko API.">
+<meta name="theme-color" content="#07090D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="method">
+<nav class="bar" aria-label="Pages">
+  <div class="wrap bar-in">
+    <a class="brand" href="index.html"><span class="cube" aria-hidden="true"></span>Solana DePIN Pulse</a>
+    <div class="tabs mono"><a href="index.html" data-page="overview" data-i18n="nav.overview">Overview</a><a href="tokens.html" data-page="tokens" data-i18n="nav.tokens">Tokens</a><a href="sectors.html" data-page="sectors" data-i18n="nav.sectors">Sectors</a><a href="tools.html" data-page="tools" data-i18n="nav.tools">Tools</a><a href="method.html" data-page="method" data-i18n="nav.method">Method</a></div>
+    <div class="ctrl">
+      <button class="icon-btn" id="b-search" type="button" aria-label="Search"><span aria-hidden="true">⌕</span><span data-i18n="ui.search">Search a token</span><kbd>Ctrl K</kbd></button>
+      <label class="lang-wrap"><span aria-hidden="true">🌐</span><select id="lang-sel" class="lang-sel" aria-label="Language"><option value="en">English</option></select></label>
+      <button class="icon-btn" id="b-theme" type="button" aria-label="Theme"><span class="theme-ic" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</nav>
+<aside class="hud-left" aria-hidden="true">
+  <span class="vt mono">SOLANA DEPIN PULSE</span><span class="slashes">////////</span>
+  <span class="mono read" id="hud-share">--.-%</span><span class="mono read" id="hud-time">--:--</span>
+  <span class="bar-v"><i id="hud-prog"></i></span>
+</aside>
+<aside class="hud-right" id="hud-right" aria-hidden="true"></aside>
+<p id="fail" class="fail" hidden></p>
+<header id="top" class="hero sub night" data-label="nav.method">
+  <div class="wrap hero-in">
+    <p class="crumb mono reveal"><a href="index.html">Solana DePIN Pulse</a> / <span data-i18n="nav.method"></span></p>
+    <p class="eyebrow mono reveal"><span class="live"></span><span data-i18n="ui.live">Live · updated</span> <span data-stamp>–</span> UTC</p>
+    <h1 class="reveal" data-i18n="m.h"></h1>
+    <p class="lede reveal" data-i18n="cta.method"></p>
+  </div>
+</header>
+<section id="m-body" class="paper" data-label="m.k">
+  <div class="wrap prose">
+    <div class="pipe stagger">
+      <div><b>1 · Collect</b><span>GitHub Actions runs daily at 01:15 UTC and calls CoinGecko API with a key kept in GitHub Secrets.</span></div>
+      <div><b>2 · Check</b><span>A sanity gate refuses to publish if coins, Solana tokens or shares look wrong. Unit tests run before commit.</span></div>
+      <div><b>3 · Publish</b><span>Plain JSON is committed to the repo and served by GitHub Pages' CDN.</span></div>
+      <div><b>4 · Read</b><span>The browser only reads that JSON. Wallet reads go straight to Solana RPC, read-only.</span></div>
+    </div>
+    <h3>Definitions</h3>
+    <ul>
+      <li><b>Solana-native</b>: Solana is the first platform CoinGecko lists for the token, or the project moved its main token to Solana (Render, GEODNET). Tokens that only have a bridged mint on Solana are counted separately.</li>
+      <li><b>Liquidity coverage</b>: reserves in the token's top 20 Solana DEX pools (both sides, as CoinGecko reports them) ÷ market cap. Under 0.5% is flagged.</li>
+      <li><b>Turnover</b>: Solana DEX volume in 24h ÷ that liquidity. High turnover with thin liquidity means price moves easily.</li>
+      <li><b>Top 10 hold</b>: share of supply in the ten largest Solana wallets. Includes treasuries, exchanges and pools, so read it as an upper bound of concentration.</li>
+      <li><b>Exit risk</b>: market cap over $5M, top 10 hold at least 50% and coverage under 0.5%.</li>
+      <li><b>Weekly note</b>: generated from the numbers on this site only, in six languages. No outside claims.</li>
+    </ul>
+    <h3>CoinGecko API endpoints</h3>
+    <div class="tablewrap"><table class="mtable"><thead><tr><th>Endpoint</th><th>Used for</th></tr></thead><tbody>
+      <tr><td><code>/coins/markets?category=depin</code></td><td>Every DePIN token: price, market cap, FDV, supply, ATH, 24h / 7d / 30d change, volume</td></tr>
+      <tr><td><code>/coins/list?include_platform=true</code></td><td>Which tokens have a Solana mint, and which chain is primary</td></tr>
+      <tr><td><code>/onchain/networks/solana/tokens/{mint}/pools</code></td><td>Top Solana DEX pools: reserves, 24h volume, DEX</td></tr>
+      <tr><td><code>/onchain/networks/solana/tokens/{mint}/info</code></td><td>Holder count and top 10 share (Analyst plan)</td></tr>
+      <tr><td><code>/coins/{id}/market_chart?days=30</code></td><td>30-day market cap and price history</td></tr>
+    </tbody></table></div>
+    <h3>Security</h3>
+    <ul>
+      <li>No API key in the browser; strict Content-Security-Policy; Subresource Integrity on CDN scripts; no inline scripts or styles.</li>
+      <li>Every string from the data is escaped; logo URLs are allow-listed; mint addresses validated. A poisoned data file renders as plain text.</li>
+      <li>Wallet tools never sign and never store addresses. Watchlist, language and theme are kept only in your own browser.</li>
+    </ul>
+    <h3>Known limits</h3>
+    <ul>
+      <li>Liquidity counts Solana DEX pools only. Tokens that trade mostly on centralised exchanges or other chains look thin here by design.</li>
+      <li>Sector tags are manual and deliberately conservative.</li>
+      <li>Tokens CoinGecko lists with a placeholder supply (under 100 units) are hidden from tables, since their price and market cap are not meaningful.</li>
+      <li>Not financial advice.</li>
+    </ul>
+  </div>
+</section>
+<footer class="night foot">
+  <div class="wrap foot-in mono small">
+    <span><span data-i18n="foot.data">Data: CoinGecko API</span> <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">coingecko.com/api</a> · <span data-stamp>–</span> UTC</span>
+    <span><span data-i18n="foot.nfa">Not financial advice</span> · <a href="https://github.com/nguyenhuuthang1206-byte/solana-depin-pulse" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+  </div>
+</footer>
+<button class="to-top" id="b-top" type="button" aria-label="Back to top" data-i18n-title="ui.top">↑</button>
+<div class="drawer" id="drawer" hidden><div class="dpanel" role="dialog" aria-modal="true" aria-label="Token details">
+  <button class="icon-btn d-close" id="d-close" type="button" aria-label="Close">✕</button><div id="d-body"></div></div></div>
+<div class="palette" id="palette" hidden><div class="pal-box" role="dialog" aria-label="Search tokens">
+  <input id="pal-input" type="text" data-i18n-ph="ui.search" placeholder="Search a token" autocomplete="off" spellcheck="false" maxlength="40"><ul id="pal-list"></ul></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha384-bs/nf9FbdNouRbMiFcrcZfLXYPKiPaGVGplVbv7dLGECccEXDW+S3zjqSKR5ZEaD" crossorigin="anonymous"></script>
+<script src="i18n.js"></script>
+<script src="i18n-extra.js"></script>
+<script src="i18n-coin.js"></script>
+<script src="core.js"></script>
+<script src="method.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+// Strings for the token profile page and the hero spotlight, merged into I18N for all six languages.
+"use strict";
+(() => {
+  const X = {
+    en: {
+      "tok.count": "Showing {n} of {all} tracked tokens",
+      "spot.h": "Largest Solana-native", "spot.s": "Tap a token for its full profile", "c.k": "Token profile", "c.switch": "Switch token",
+      "c.prev": "Previous", "c.next": "Next", "c.chart": "Last 30 days", "c.vs": "vs sector", "c.vsnote": "Token and its sector total, both rebased to 100.",
+      "c.market": "Market", "c.liq": "Onchain liquidity", "c.hold": "Holders", "c.ath": "All-time high", "c.ranks": "Where it ranks",
+      "c.ranksp": "Position among Solana-native DePIN tokens with data.", "c.of": "of", "c.peers": "Same sector", "c.mfdv": "Market cap / FDV",
+      "c.circp": "Circulating of max supply", "c.thr": "0.5% thin line", "c.half": "50% line", "c.full": "Full profile",
+      "c.v.risk": "Exit risk: concentrated holders and thin Solana liquidity.", "c.v.thin": "Thin Solana liquidity for its size.",
+      "c.v.conc": "Ten wallets hold half or more of the supply.", "c.v.ok": "No red flags in the onchain numbers.",
+      "c.r.mcap": "Market cap", "c.r.7d": "7-day move", "c.r.cov": "Liquidity coverage", "c.r.hold": "Holders", "c.notfound": "Token not found. Pick one below.",
+    },
+    vi: {
+      "tok.count": "Đang hiện {n} / {all} token theo dõi",
+      "spot.h": "Lớn nhất gốc Solana", "spot.s": "Bấm vào token để xem hồ sơ đầy đủ", "c.k": "Hồ sơ token", "c.switch": "Đổi token",
+      "c.prev": "Trước", "c.next": "Sau", "c.chart": "30 ngày qua", "c.vs": "so với ngành", "c.vsnote": "Token và tổng ngành của nó, cùng quy về 100.",
+      "c.market": "Thị trường", "c.liq": "Thanh khoản on-chain", "c.hold": "Người nắm giữ", "c.ath": "Đỉnh mọi thời đại", "c.ranks": "Xếp hạng",
+      "c.ranksp": "Vị trí trong các token DePIN gốc Solana có dữ liệu.", "c.of": "/", "c.peers": "Cùng ngành", "c.mfdv": "Vốn hoá / FDV",
+      "c.circp": "Lưu hành so với cung tối đa", "c.thr": "Ngưỡng mỏng 0,5%", "c.half": "Mốc 50%", "c.full": "Hồ sơ đầy đủ",
+      "c.v.risk": "Rủi ro thoát hàng: sở hữu tập trung, thanh khoản Solana mỏng.", "c.v.thin": "Thanh khoản Solana mỏng so với quy mô.",
+      "c.v.conc": "Mười ví giữ từ một nửa nguồn cung trở lên.", "c.v.ok": "Số liệu on-chain chưa có dấu hiệu đáng lo.",
+      "c.r.mcap": "Vốn hoá", "c.r.7d": "Biến động 7 ngày", "c.r.cov": "Độ phủ thanh khoản", "c.r.hold": "Người nắm giữ", "c.notfound": "Không tìm thấy token. Chọn một token bên dưới.",
+    },
+    zh: {
+      "tok.count": "显示 {n} / 共 {all} 个代币",
+      "spot.h": "Solana 原生市值前列", "spot.s": "点击代币查看完整档案", "c.k": "代币档案", "c.switch": "切换代币",
+      "c.prev": "上一个", "c.next": "下一个", "c.chart": "近 30 天", "c.vs": "对比板块", "c.vsnote": "代币与所属板块总市值，均以 100 为基准。",
+      "c.market": "市场", "c.liq": "链上流动性", "c.hold": "持有者", "c.ath": "历史最高", "c.ranks": "排名",
+      "c.ranksp": "在有数据的 Solana 原生 DePIN 代币中的位置。", "c.of": "/", "c.peers": "同板块", "c.mfdv": "市值 / 完全稀释估值",
+      "c.circp": "流通量占最大供应", "c.thr": "0.5% 薄弱线", "c.half": "50% 线", "c.full": "完整档案",
+      "c.v.risk": "退出风险：持仓集中且 Solana 流动性薄。", "c.v.thin": "相对规模而言 Solana 流动性偏薄。",
+      "c.v.conc": "前十钱包持有一半或以上供应。", "c.v.ok": "链上数据暂无明显风险。",
+      "c.r.mcap": "市值", "c.r.7d": "7 日涨跌", "c.r.cov": "流动性覆盖", "c.r.hold": "持有者", "c.notfound": "未找到该代币，请在下方选择。",
+    },
+    es: {
+      "tok.count": "Mostrando {n} de {all} tokens",
+      "spot.h": "Mayores nativos de Solana", "spot.s": "Toca un token para ver su perfil", "c.k": "Perfil del token", "c.switch": "Cambiar token",
+      "c.prev": "Anterior", "c.next": "Siguiente", "c.chart": "Últimos 30 días", "c.vs": "vs sector", "c.vsnote": "El token y el total de su sector, ambos en base 100.",
+      "c.market": "Mercado", "c.liq": "Liquidez onchain", "c.hold": "Holders", "c.ath": "Máximo histórico", "c.ranks": "Posición",
+      "c.ranksp": "Lugar entre los tokens DePIN nativos de Solana con datos.", "c.of": "de", "c.peers": "Mismo sector", "c.mfdv": "Cap. / FDV",
+      "c.circp": "Circulante sobre oferta máxima", "c.thr": "Umbral fino 0,5%", "c.half": "Línea 50%", "c.full": "Perfil completo",
+      "c.v.risk": "Riesgo de salida: holders concentrados y poca liquidez en Solana.", "c.v.thin": "Liquidez en Solana baja para su tamaño.",
+      "c.v.conc": "Diez wallets tienen la mitad o más de la oferta.", "c.v.ok": "Sin señales de alarma en los datos onchain.",
+      "c.r.mcap": "Capitalización", "c.r.7d": "Cambio 7 días", "c.r.cov": "Cobertura de liquidez", "c.r.hold": "Holders", "c.notfound": "Token no encontrado. Elige uno abajo.",
+    },
+    ja: {
+      "tok.count": "{all} 件中 {n} 件を表示",
+      "spot.h": "Solana ネイティブ上位", "spot.s": "タップで詳細プロフィール", "c.k": "トークン詳細", "c.switch": "トークン切替",
+      "c.prev": "前へ", "c.next": "次へ", "c.chart": "過去 30 日", "c.vs": "セクター比較", "c.vsnote": "トークンとセクター合計、どちらも 100 基準。",
+      "c.market": "マーケット", "c.liq": "オンチェーン流動性", "c.hold": "保有者", "c.ath": "史上最高値", "c.ranks": "ランキング",
+      "c.ranksp": "データのある Solana ネイティブ DePIN トークン内の順位。", "c.of": "/", "c.peers": "同じセクター", "c.mfdv": "時価総額 / FDV",
+      "c.circp": "最大供給に対する流通量", "c.thr": "0.5% 薄商いライン", "c.half": "50% ライン", "c.full": "詳細ページ",
+      "c.v.risk": "出口リスク：保有が集中し Solana の流動性が薄い。", "c.v.thin": "規模に対して Solana の流動性が薄い。",
+      "c.v.conc": "上位 10 ウォレットが供給の半分以上を保有。", "c.v.ok": "オンチェーン指標に目立った警告なし。",
+      "c.r.mcap": "時価総額", "c.r.7d": "7 日騰落", "c.r.cov": "流動性カバー率", "c.r.hold": "保有者", "c.notfound": "トークンが見つかりません。下から選んでください。",
+    },
+    ko: {
+      "tok.count": "{all}개 중 {n}개 표시",
+      "spot.h": "솔라나 네이티브 상위", "spot.s": "토큰을 눌러 상세 프로필 보기", "c.k": "토큰 프로필", "c.switch": "토큰 변경",
+      "c.prev": "이전", "c.next": "다음", "c.chart": "최근 30일", "c.vs": "섹터 대비", "c.vsnote": "토큰과 섹터 합계를 모두 100 기준으로 환산.",
+      "c.market": "시장", "c.liq": "온체인 유동성", "c.hold": "보유자", "c.ath": "역대 최고가", "c.ranks": "순위",
+      "c.ranksp": "데이터가 있는 솔라나 네이티브 DePIN 토큰 중 위치.", "c.of": "/", "c.peers": "같은 섹터", "c.mfdv": "시가총액 / FDV",
+      "c.circp": "최대 공급 대비 유통량", "c.thr": "0.5% 얕은 유동성 선", "c.half": "50% 선", "c.full": "전체 프로필",
+      "c.v.risk": "출구 위험: 보유 집중 및 솔라나 유동성 부족.", "c.v.thin": "규모 대비 솔라나 유동성이 얕음.",
+      "c.v.conc": "상위 10개 지갑이 공급의 절반 이상 보유.", "c.v.ok": "온체인 지표에 뚜렷한 경고 없음.",
+      "c.r.mcap": "시가총액", "c.r.7d": "7일 변동", "c.r.cov": "유동성 커버리지", "c.r.hold": "보유자", "c.notfound": "토큰을 찾을 수 없습니다. 아래에서 선택하세요.",
+    },
+  };
+  for (const [l, o] of Object.entries(X)) I18N[l] = Object.assign(I18N[l] || {}, o);
+})();

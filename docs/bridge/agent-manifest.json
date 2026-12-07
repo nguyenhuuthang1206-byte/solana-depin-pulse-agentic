@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "solana_depin_pulse"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://coin-images.coingecko.com https://assets.coingecko.com; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>DePIN chart · Solana DePIN Pulse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="embed.css">
+</head>
+<body>
+<div class="card">
+  <div class="head">
+    <div class="who"><img id="logo" alt="" width="28" height="28" hidden><div><b id="t">Loading…</b><span class="mono" id="sym"></span></div></div>
+    <div class="right"><span class="mono big" id="v"></span><span class="mono" id="c"></span></div>
+  </div>
+  <div class="chart"><canvas id="c-e" role="img" aria-label="Market cap, last 30 days"></canvas></div>
+  <div class="foot mono"><span>Market cap · 30 days · data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">CoinGecko API</a></span><a href="./" target="_blank" rel="noopener noreferrer">Solana DePIN Pulse ↗</a></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha384-bs/nf9FbdNouRbMiFcrcZfLXYPKiPaGVGplVbv7dLGECccEXDW+S3zjqSKR5ZEaD" crossorigin="anonymous"></script>
+<script src="embed.js"></script>
+</body>
+</html>

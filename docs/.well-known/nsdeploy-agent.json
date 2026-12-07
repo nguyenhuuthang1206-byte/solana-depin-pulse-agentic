@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "solana_depin_pulse",
+  "front_man": "depin_pulse_analyst",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

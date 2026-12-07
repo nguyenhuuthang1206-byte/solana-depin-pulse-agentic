@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "solana_depin_pulse",
+      "front_man": "depin_pulse_analyst",
+      "aliases": [
+        "solana_depin_pulse",
+        "depin_pulse_analyst"
+      ],
+      "url": "solana_depin_pulse"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

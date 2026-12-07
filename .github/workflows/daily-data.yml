@@ -1,0 +1,33 @@
+name: daily-data
+on:
+  schedule:
+    - cron: "40 1 * * *"   # 25 minutes after the dashboard publishes its 01:15 UTC snapshot
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: daily-data
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Pull and validate the published snapshot
+        run: python scripts/sync_snapshot.py
+      - name: Tools still answer from the new data
+        run: node --test "docs/tests/*.test.mjs"
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- docs/data; then echo "no change"; exit 0; fi
+          git config user.name "depin-pulse-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/data
+          git commit -m "data: daily snapshot $(date -u +%F)"
+          git push

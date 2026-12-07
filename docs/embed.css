@@ -1,0 +1,20 @@
+/* Same tokens as the main page (style.css): night stage, Solana gradient, prize yellow, mono labels. */
+:root { --night: #07090D; --night2: #10141B; --n-ink: #F1F5F9; --n-muted: #94A3B8; --n-line: #1E2633;
+  --sol-a: #9945FF; --sol-b: #14F195; --n-up: #4ADE80; --n-down: #F87171; --sol: linear-gradient(90deg, var(--sol-a), var(--sol-b)); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--night); color: var(--n-ink); font: 600 14px/1.4 Inter, system-ui, sans-serif; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 400; }
+.card { height: 100%; display: flex; flex-direction: column; gap: 8px; padding: 14px 16px 10px; position: relative; overflow: hidden;
+  background: linear-gradient(180deg, var(--night2), var(--night)); border: 1px solid var(--n-line); border-radius: 14px; }
+.card::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--sol); }
+.head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.who { display: flex; align-items: center; gap: 10px; }
+.who img { border-radius: 50%; }
+.who b { font-weight: 800; letter-spacing: -.02em; font-size: 16px; display: block; }
+.who span, .foot { font-size: 11px; color: var(--n-muted); }
+.right { text-align: right; display: flex; flex-direction: column; }
+.big { font-weight: 700; font-size: 18px; letter-spacing: -.02em; }
+.up { color: var(--n-up); } .down { color: var(--n-down); }
+.chart { position: relative; flex: 1; min-height: 120px; }
+.foot { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.foot a { color: var(--sol-b); text-decoration: none; }

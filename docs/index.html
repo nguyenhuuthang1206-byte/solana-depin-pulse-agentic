@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Solana DePIN Pulse</title>
+<meta name="description" content="How much of the DePIN market really lives on Solana, how much DEX liquidity stands behind it, and who holds it. Updated daily from CoinGecko API.">
+<meta property="og:title" content="Solana DePIN Pulse">
+<meta property="og:description" content="How much of the DePIN market really lives on Solana, how much DEX liquidity stands behind it, and who holds it. Updated daily from CoinGecko API.">
+<meta name="theme-color" content="#07090D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="overview">
+<nav class="bar" aria-label="Pages">
+  <div class="wrap bar-in">
+    <a class="brand" href="index.html"><span class="cube" aria-hidden="true"></span>Solana DePIN Pulse</a>
+    <div class="tabs mono"><a href="index.html" data-page="overview" data-i18n="nav.overview">Overview</a><a href="tokens.html" data-page="tokens" data-i18n="nav.tokens">Tokens</a><a href="sectors.html" data-page="sectors" data-i18n="nav.sectors">Sectors</a><a href="tools.html" data-page="tools" data-i18n="nav.tools">Tools</a><a href="method.html" data-page="method" data-i18n="nav.method">Method</a><a href="#assistant">Assistant</a></div>
+    <div class="ctrl">
+      <button class="icon-btn" id="b-search" type="button" aria-label="Search"><span aria-hidden="true">⌕</span><span data-i18n="ui.search">Search a token</span><kbd>Ctrl K</kbd></button>
+      <label class="lang-wrap"><span aria-hidden="true">🌐</span><select id="lang-sel" class="lang-sel" aria-label="Language"><option value="en">English</option></select></label>
+      <button class="icon-btn" id="b-theme" type="button" aria-label="Theme"><span class="theme-ic" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</nav>
+<aside class="hud-left" aria-hidden="true">
+  <span class="vt mono">SOLANA DEPIN PULSE</span><span class="slashes">////////</span>
+  <span class="mono read" id="hud-share">--.-%</span><span class="mono read" id="hud-time">--:--</span>
+  <span class="bar-v"><i id="hud-prog"></i></span>
+</aside>
+<aside class="hud-right" id="hud-right" aria-hidden="true"></aside>
+<p id="fail" class="fail" hidden></p>
+<header id="top" class="hero night" data-label="nav.overview">
+  <div class="floor" aria-hidden="true"></div>
+  <div class="wrap hero-in hero-split">
+   <div class="hero-main">
+    <p class="metabar mono reveal"><span>SOLANA DEPIN PULSE</span><span id="meta-n">–</span><span>COINGECKO API</span></p>
+    <p class="eyebrow mono reveal"><span class="live"></span><span data-i18n="ui.live">Live · updated</span> <span data-stamp>–</span> UTC</p>
+    <h1 class="reveal" data-i18n-html="hero.title"></h1>
+    <p class="lede reveal" data-i18n="hero.lede"></p>
+   </div>
+   <aside class="spot reveal" aria-labelledby="spot-h">
+     <p class="spot-h"><b id="spot-h" class="mono" data-i18n="spot.h">Largest Solana-native</b><span class="mono" data-i18n="spot.s"></span></p>
+     <div class="spot-list" id="spot"></div>
+   </aside>
+    <div class="stats reveal hero-stats">
+      <div class="stat"><span class="mono label" data-i18n="hero.s1"></span><span class="num" data-count="share" data-fmt="pct">–</span><span class="mono note" id="share-note"></span></div>
+      <div class="stat prize"><span class="mono label" data-i18n="hero.s2"></span><span class="num" data-count="native">–</span><span class="mono note" id="native-note"></span></div>
+      <div class="stat"><span class="mono label" data-i18n="hero.s3"></span><span class="num" data-count="liq">–</span><span class="mono note" id="liq-note"></span></div>
+    </div>
+    <a class="scroll-cue mono" href="#week" data-i18n="hero.scroll">Scroll</a>
+  </div>
+</header>
+<section id="week" class="paper" data-label="week.k">
+  <div class="wrap">
+    <div class="frame reveal"><p class="eyebrow mono" data-i18n="week.k"></p><h2 data-i18n="week.h"></h2></div>
+    <ol id="note" class="note-list stagger"></ol>
+  </div>
+</section>
+<section id="stack" class="night stack" data-label="stack.k">
+  <div class="stack-pin">
+    <div class="wrap stack-in">
+      <div class="stack-copy">
+        <p class="eyebrow mono" data-i18n="stack.k"></p>
+        <h2 data-i18n="stack.h"></h2>
+        <p class="lede" id="stack-cap"></p>
+        <div class="steps" id="steps"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="layers" id="layers">
+        <div class="layer l1"><span class="mono k" data-i18n="ly.1"></span><b id="ly1">–</b><span class="mono s">CoinGecko DePIN category</span></div>
+        <div class="layer l2"><span class="mono k" data-i18n="ly.2"></span><b id="ly2">–</b><span class="mono s" id="ly2s"></span></div>
+        <div class="layer l3"><span class="mono k" data-i18n="ly.3"></span><b id="ly3">–</b><span class="mono s" id="ly3s"></span></div>
+        <div class="layer l4"><span class="mono k" data-i18n="ly.4"></span><b id="ly4">–</b><span class="mono s">median · native &gt; $5M</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="venues" class="paper" data-label="venue.k">
+  <div class="wrap two">
+    <div>
+      <div class="frame reveal"><p class="eyebrow mono" data-i18n="venue.k"></p><h2 data-i18n="venue.h"></h2></div>
+      <p class="lede reveal" data-i18n="venue.p"></p>
+      <div class="venue-stats stagger" id="venue-stats"></div>
+    </div>
+    <div class="reveal"><div class="venue-bars" id="venue-bars"></div></div>
+  </div>
+</section>
+<section id="charts" class="night" data-label="chart.k">
+  <div class="wrap">
+    <div class="frame reveal"><p class="eyebrow mono" data-i18n="chart.k"></p><h2 data-i18n="chart.h"></h2></div>
+    <p class="lede reveal" data-i18n="chart.p"></p>
+    <div class="chart-box reveal"><div class="chart-h"><canvas id="c-mcap" role="img" aria-label="30 days, rebased to 100"></canvas></div><div class="legend" id="legend"></div></div>
+  </div>
+</section>
+<section id="explore" class="paper" data-label="explore.k">
+  <div class="wrap">
+    <div class="frame reveal"><p class="eyebrow mono" data-i18n="explore.k"></p><h2 data-i18n="explore.h"></h2></div>
+    <div class="cta-grid stagger">
+      <a class="cta" href="tokens.html"><span class="mono k" data-i18n="nav.tokens"></span><b id="cta-tokens">–</b><span data-i18n="cta.tokens"></span><span class="logos" id="logos-1"></span></a>
+      <a class="cta" href="sectors.html"><span class="mono k" data-i18n="nav.sectors"></span><b id="cta-sectors">–</b><span data-i18n="cta.sectors"></span><span class="logos" id="logos-2"></span></a>
+      <a class="cta" href="tools.html"><span class="mono k" data-i18n="nav.tools"></span><b>Wallet · Compare</b><span data-i18n="cta.tools"></span></a>
+      <a class="cta" href="method.html"><span class="mono k" data-i18n="nav.method"></span><b>Data &amp; trust</b><span data-i18n="cta.method"></span></a>
+    </div>
+  </div>
+</section>
+<section id="assistant" class="paper assistant" aria-labelledby="assistant-heading">
+  <div class="wrap">
+    <div class="frame reveal"><p class="eyebrow mono">OPEN AGENTIC WEB · BYOK</p><h2 id="assistant-heading">Ask Solana DePIN Pulse</h2></div>
+    <p class="lede">Query daily Solana DePIN market share, screen tokens by DEX liquidity depth and top-10 holder concentration, inspect token profiles, or compare tokens side by side.</p>
+    <p class="assistant-note">Your messages and the market data read by the tools go directly from your browser to the LLM provider you configure below. All four tools are read-only; this site never signs transactions or asks for wallet keys.</p>
+    <p id="assistant-status" class="mono small" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still browse the dashboard directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </div>
+</section>
+<footer class="night foot">
+  <div class="wrap foot-in mono small">
+    <span><span data-i18n="foot.data">Data: CoinGecko API</span> <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">coingecko.com/api</a> · <span data-stamp>–</span> UTC</span>
+    <span><span data-i18n="foot.nfa">Not financial advice</span> · <a href="https://github.com/nguyenhuuthang1206-byte/solana-depin-pulse-agentic" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+  </div>
+</footer>
+<button class="to-top" id="b-top" type="button" aria-label="Back to top" data-i18n-title="ui.top">↑</button>
+<div class="drawer" id="drawer" hidden><div class="dpanel" role="dialog" aria-modal="true" aria-label="Token details">
+  <button class="icon-btn d-close" id="d-close" type="button" aria-label="Close">✕</button><div id="d-body"></div></div></div>
+<div class="palette" id="palette" hidden><div class="pal-box" role="dialog" aria-label="Search tokens">
+  <input id="pal-input" type="text" data-i18n-ph="ui.search" placeholder="Search a token" autocomplete="off" spellcheck="false" maxlength="40"><ul id="pal-list"></ul></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha384-bs/nf9FbdNouRbMiFcrcZfLXYPKiPaGVGplVbv7dLGECccEXDW+S3zjqSKR5ZEaD" crossorigin="anonymous"></script>
+<script src="i18n.js"></script>
+<script src="i18n-extra.js"></script>
+<script src="i18n-coin.js"></script>
+<script src="core.js"></script>
+<script src="overview.js"></script>
+<script type="module" src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+{
+  "brand": "Solana DePIN Pulse Assistant",
+  "networks": [
+    {
+      "name": "solana_depin_pulse",
+      "front_man": "depin_pulse_analyst",
+      "hocon": "./solana_depin_pulse.network.json",
+      "description": "Ask about Solana DePIN market share, sector performance, thin DEX liquidity, holder concentration, token profiles, and side-by-side comparisons.",
+      "tags": [
+        "agentified-website",
+        "solana",
+        "depin",
+        "analytics"
+      ],
+      "sample_queries": [
+        "What share of total DePIN market cap is Solana-native today, and which sector held up best over 7 days?",
+        "Find the 5 Solana-native DePIN tokens with the thinnest DEX liquidity relative to market cap (above $10M market cap).",
+        "Show me the full liquidity and holder concentration profile for Grass.",
+        "Compare Render, Helium, and io.net on market cap, Solana DEX liquidity, and top-10 holder concentration.",
+        "Can you swap 10 SOL into RENDER or predict next week's price?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Read-only analytics network. Runs local market queries on this page and shares the same four public read actions with other agent websites through the action bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "solana_depin_pulse",
+    "front_man": "depin_pulse_analyst",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0B5ED7"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "solana_depin_pulse",
+        "front_man": "depin_pulse_analyst",
+        "aliases": [
+          "solana_depin_pulse",
+          "depin_pulse_analyst"
+        ],
+        "url": "solana_depin_pulse"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_market_overview",
+      "find_tokens",
+      "get_token_profile",
+      "compare_tokens"
+    ]
+  }
+}
