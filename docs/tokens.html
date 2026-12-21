@@ -23,7 +23,7 @@
     <div class="tabs mono"><a href="index.html" data-page="overview" data-i18n="nav.overview">Overview</a><a href="tokens.html" data-page="tokens" data-i18n="nav.tokens">Tokens</a><a href="sectors.html" data-page="sectors" data-i18n="nav.sectors">Sectors</a><a href="tools.html" data-page="tools" data-i18n="nav.tools">Tools</a><a href="method.html" data-page="method" data-i18n="nav.method">Method</a>
       <a href="index.html#assistant">Assistant</a></div>
     <div class="ctrl">
-      <button class="icon-btn" id="b-search" type="button" aria-label="Search"><span aria-hidden="true">⌕</span><span data-i18n="ui.search">Search a token</span><kbd>Ctrl K</kbd></button>
+      <button class="icon-btn" id="b-search" type="button" aria-label="Search a token Ctrl K"><span class="ic-search" aria-hidden="true"></span><span data-i18n="ui.search">Search a token</span> <kbd>Ctrl K</kbd></button>
       <label class="lang-wrap"><span aria-hidden="true">🌐</span><select id="lang-sel" class="lang-sel" aria-label="Language"><option value="en">English</option></select></label>
       <button class="icon-btn" id="b-theme" type="button" aria-label="Theme"><span class="theme-ic" aria-hidden="true"></span></button>
     </div>
@@ -34,7 +34,8 @@
   <span class="mono read" id="hud-share">--.-%</span><span class="mono read" id="hud-time">--:--</span>
   <span class="bar-v"><i id="hud-prog"></i></span>
 </aside>
-<aside class="hud-right" id="hud-right" aria-hidden="true"></aside>
+<aside class="hud-right" id="hud-right" aria-hidden="true" inert></aside>
+<main id="main">
 <p id="fail" class="fail" hidden></p>
 <header id="top" class="hero sub night" data-label="nav.tokens">
   <div class="wrap hero-in">
@@ -47,7 +48,7 @@
 <section id="list" class="paper" data-label="tok.k">
   <div class="wrap">
     <div class="toolbar">
-      <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" data-i18n-ph="ui.search" placeholder="Search a token" maxlength="40" autocomplete="off"></label>
+      <label class="search"><span class="ic-search" aria-hidden="true"></span><input id="q" type="search" data-i18n-ph="ui.search" placeholder="Search a token" maxlength="40" autocomplete="off"></label>
       <div class="seg" role="group"><button type="button" data-view="table" data-i18n="tok.table">Table</button><button type="button" data-view="cards" data-i18n="tok.cards">Cards</button></div>
       <label class="check"><input type="checkbox" id="cb-bridged"> <span data-i18n="tok.bridged"></span></label>
       <button class="icon-btn" type="button" id="b-csv" data-i18n="tok.csv">Download CSV</button>
@@ -55,7 +56,7 @@
     <div class="chips" id="chips"></div>
     <p class="mono muted small" id="count"></p>
     <div class="tok-grid" id="grid"></div>
-    <div class="tablewrap" id="tablewrap" hidden><table id="tbl"><thead><tr>
+    <div class="tablewrap" tabindex="0" id="tablewrap" hidden><table id="tbl"><thead><tr>
       <th data-k="name" data-i18n="col.token"></th><th data-k="sector" data-i18n="col.sector"></th><th data-k="price" class="r" data-i18n="col.price"></th>
       <th data-k="market_cap" class="r" data-i18n="col.mcap"></th><th data-k="change_7d" class="r" data-i18n="col.7d"></th><th data-k="change_30d" class="r" data-i18n="col.30d"></th>
       <th data-k="spark">30d</th><th data-k="liquidity_usd" class="r" data-i18n="col.liq"></th><th data-k="liq_to_mcap" data-i18n="col.cov"></th>
@@ -63,6 +64,7 @@
     </tr></thead><tbody></tbody></table></div>
   </div>
 </section>
+</main>
 <footer class="night foot">
   <div class="wrap foot-in mono small">
     <span><span data-i18n="foot.data">Data: CoinGecko API</span> <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">coingecko.com/api</a> · <span data-stamp>–</span> UTC</span>

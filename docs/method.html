@@ -23,7 +23,7 @@
     <div class="tabs mono"><a href="index.html" data-page="overview" data-i18n="nav.overview">Overview</a><a href="tokens.html" data-page="tokens" data-i18n="nav.tokens">Tokens</a><a href="sectors.html" data-page="sectors" data-i18n="nav.sectors">Sectors</a><a href="tools.html" data-page="tools" data-i18n="nav.tools">Tools</a><a href="method.html" data-page="method" data-i18n="nav.method">Method</a>
       <a href="index.html#assistant">Assistant</a></div>
     <div class="ctrl">
-      <button class="icon-btn" id="b-search" type="button" aria-label="Search"><span aria-hidden="true">⌕</span><span data-i18n="ui.search">Search a token</span><kbd>Ctrl K</kbd></button>
+      <button class="icon-btn" id="b-search" type="button" aria-label="Search a token Ctrl K"><span class="ic-search" aria-hidden="true"></span><span data-i18n="ui.search">Search a token</span> <kbd>Ctrl K</kbd></button>
       <label class="lang-wrap"><span aria-hidden="true">🌐</span><select id="lang-sel" class="lang-sel" aria-label="Language"><option value="en">English</option></select></label>
       <button class="icon-btn" id="b-theme" type="button" aria-label="Theme"><span class="theme-ic" aria-hidden="true"></span></button>
     </div>
@@ -34,7 +34,8 @@
   <span class="mono read" id="hud-share">--.-%</span><span class="mono read" id="hud-time">--:--</span>
   <span class="bar-v"><i id="hud-prog"></i></span>
 </aside>
-<aside class="hud-right" id="hud-right" aria-hidden="true"></aside>
+<aside class="hud-right" id="hud-right" aria-hidden="true" inert></aside>
+<main id="main">
 <p id="fail" class="fail" hidden></p>
 <header id="top" class="hero sub night" data-label="nav.method">
   <div class="wrap hero-in">
@@ -62,7 +63,7 @@
       <li><b>Weekly note</b>: generated from the numbers on this site only, in six languages. No outside claims.</li>
     </ul>
     <h3>CoinGecko API endpoints</h3>
-    <div class="tablewrap"><table class="mtable"><thead><tr><th>Endpoint</th><th>Used for</th></tr></thead><tbody>
+    <div class="tablewrap" tabindex="0"><table class="mtable"><thead><tr><th>Endpoint</th><th>Used for</th></tr></thead><tbody>
       <tr><td><code>/coins/markets?category=depin</code></td><td>Every DePIN token: price, market cap, FDV, supply, ATH, 24h / 7d / 30d change, volume</td></tr>
       <tr><td><code>/coins/list?include_platform=true</code></td><td>Which tokens have a Solana mint, and which chain is primary</td></tr>
       <tr><td><code>/onchain/networks/solana/tokens/{mint}/pools</code></td><td>Top Solana DEX pools: reserves, 24h volume, DEX</td></tr>
@@ -84,6 +85,7 @@
     </ul>
   </div>
 </section>
+</main>
 <footer class="night foot">
   <div class="wrap foot-in mono small">
     <span><span data-i18n="foot.data">Data: CoinGecko API</span> <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">coingecko.com/api</a> · <span data-stamp>–</span> UTC</span>

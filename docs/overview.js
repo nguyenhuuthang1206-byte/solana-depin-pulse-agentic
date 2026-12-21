@@ -24,7 +24,7 @@
   // Hero spotlight: largest Solana-native tokens, each a link to its full profile page.
   function spotlight(nat) {
     const ts = nat.slice().sort((a, b) => b.market_cap - a.market_cap).slice(0, 5);
-    $("#spot").innerHTML = ts.map((x, i) => `<a class="spot-c${i ? "" : " lead"}" href="coin.html?id=${encodeURIComponent(x.id)}" aria-label="${esc(x.name)}">
+    $("#spot").innerHTML = ts.map((x, i) => `<a class="spot-c${i ? "" : " lead"}" href="coin.html?id=${encodeURIComponent(x.id)}">
       <span class="ring${i ? "" : " lead"}">${logo(x, i ? 34 : 44)}</span>
       <span class="spot-n"><b>${esc(x.name)}</b><small class="mono">${esc(x.symbol)} · ${esc(DP.sector(x.sector))}</small></span>
       <span class="spot-v mono"><b>${usd(x.market_cap)}</b><small class="${cls(x.change_7d)}">${pct(x.change_7d)} 7d</small></span>

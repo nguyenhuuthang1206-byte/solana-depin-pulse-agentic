@@ -23,7 +23,7 @@
     <div class="tabs mono"><a href="index.html" data-page="overview" data-i18n="nav.overview">Overview</a><a href="tokens.html" data-page="tokens" data-i18n="nav.tokens">Tokens</a><a href="sectors.html" data-page="sectors" data-i18n="nav.sectors">Sectors</a><a href="tools.html" data-page="tools" data-i18n="nav.tools">Tools</a><a href="method.html" data-page="method" data-i18n="nav.method">Method</a>
       <a href="index.html#assistant">Assistant</a></div>
     <div class="ctrl">
-      <button class="icon-btn" id="b-search" type="button" aria-label="Search"><span aria-hidden="true">⌕</span><span data-i18n="ui.search">Search a token</span><kbd>Ctrl K</kbd></button>
+      <button class="icon-btn" id="b-search" type="button" aria-label="Search a token Ctrl K"><span class="ic-search" aria-hidden="true"></span><span data-i18n="ui.search">Search a token</span> <kbd>Ctrl K</kbd></button>
       <label class="lang-wrap"><span aria-hidden="true">🌐</span><select id="lang-sel" class="lang-sel" aria-label="Language"><option value="en">English</option></select></label>
       <button class="icon-btn" id="b-theme" type="button" aria-label="Theme"><span class="theme-ic" aria-hidden="true"></span></button>
     </div>
@@ -34,7 +34,8 @@
   <span class="mono read" id="hud-share">--.-%</span><span class="mono read" id="hud-time">--:--</span>
   <span class="bar-v"><i id="hud-prog"></i></span>
 </aside>
-<aside class="hud-right" id="hud-right" aria-hidden="true"></aside>
+<aside class="hud-right" id="hud-right" aria-hidden="true" inert></aside>
+<main id="main">
 <p id="fail" class="fail" hidden></p>
 <header id="top" class="hero sub night" data-label="nav.tools">
   <div class="wrap hero-in">
@@ -69,6 +70,7 @@
     </div>
   </div>
 </section>
+</main>
 <footer class="night foot">
   <div class="wrap foot-in mono small">
     <span><span data-i18n="foot.data">Data: CoinGecko API</span> <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">coingecko.com/api</a> · <span data-stamp>–</span> UTC</span>

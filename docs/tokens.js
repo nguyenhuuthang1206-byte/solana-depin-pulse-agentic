@@ -35,7 +35,7 @@
     return `<span class="cov ${thin ? "flag" : ""}"><i><b data-w="${w.toFixed(1)}"></b></i>${x.liq_to_mcap == null ? "–" : (x.liq_to_mcap * 100).toFixed(2) + "%"}</span>`;
   }
   function cards(list) {
-    $("#grid").innerHTML = list.map(x => `<article class="tok ${x.risk ? "risk" : ""}" data-coin="${esc(x.id)}" tabindex="0" role="button" aria-label="${esc(x.name)}">
+    $("#grid").innerHTML = list.map(x => `<article class="tok ${x.risk ? "risk" : ""}" data-coin="${esc(x.id)}" tabindex="0">
       <div class="tok-h">${logo(x, 32)}<div><b>${esc(x.name)}</b><small>${esc(x.symbol)} · ${esc(sector(x.sector))}${x.native ? "" : " · bridged"}</small></div>
         <button type="button" class="star ${DP.watched(x.id) ? "on" : ""}" data-star="${esc(x.id)}" aria-label="Watch">${DP.watched(x.id) ? "★" : "☆"}</button></div>
       <div class="tok-p"><b>${price(x.price)}</b><span class="mono ${cls(x.change_7d)}">${pct(x.change_7d)} 7d</span></div>

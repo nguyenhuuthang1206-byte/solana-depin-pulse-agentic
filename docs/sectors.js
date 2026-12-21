@@ -31,7 +31,7 @@
             </div>
           </div>
           <div class="members stagger">${g.ts.slice(0, 8).map(x => `
-            <div class="member" data-coin="${esc(x.id)}" tabindex="0" role="button" aria-label="${esc(x.name)}">${logo(x, 32)}
+            <div class="member" data-coin="${esc(x.id)}" tabindex="0" role="button">${logo(x, 32)}
               <span><b>${esc(x.name)}</b> <span class="sym">${esc(x.symbol)}</span></span>
               <span class="mono">${usd(x.market_cap)}</span><span class="mono ${cls(x.change_7d)}">${pct(x.change_7d)}</span>
               <i class="w" data-w="${(x.market_cap / (g.ts[0].market_cap || 1) * 100).toFixed(1)}"></i></div>`).join("")}</div>

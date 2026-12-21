@@ -59,6 +59,7 @@ const DP = (() => {
     $$("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
     $$("[data-i18n-html]").forEach(el => el.innerHTML = t(el.dataset.i18nHtml));       // static dictionary only, never data
     $$("[data-i18n-ph]").forEach(el => el.placeholder = t(el.dataset.i18nPh));
+    { const sb = $("#b-search"); if (sb) sb.setAttribute("aria-label", t("ui.search") + " Ctrl K"); }
     const sel = $("#lang-sel"); if (sel) sel.value = LANG;
     listeners.forEach(f => f());
   }
