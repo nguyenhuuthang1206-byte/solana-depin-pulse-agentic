@@ -111,9 +111,26 @@
 </section>
 <section id="assistant" class="paper assistant" aria-labelledby="assistant-heading">
   <div class="wrap">
-    <div class="frame reveal"><p class="eyebrow mono">OPEN AGENTIC WEB · BYOK</p><h2 id="assistant-heading">Ask Solana DePIN Pulse</h2></div>
-    <p class="lede">Query daily Solana DePIN market share, screen tokens by DEX liquidity depth and top-10 holder concentration, inspect token profiles, or compare tokens side by side.</p>
-    <p class="assistant-note">Your messages and the market data read by the tools go directly from your browser to the LLM provider you configure below. All four tools are read-only; this site never signs transactions or asks for wallet keys.</p>
+    <div class="frame reveal"><p class="eyebrow mono">OPEN AGENTIC WEB · 3 AGENTS · 6 READ-ONLY TOOLS</p><h2 id="assistant-heading">Ask Solana DePIN Pulse</h2></div>
+    <p class="lede">Query daily Solana DePIN market share, 14–90 day trends, DEX exit slippage estimates, thin liquidity screens, holder concentration, or side-by-side token comparisons.</p>
+    <p class="assistant-note">Your messages and tool results go directly from your browser to the LLM provider you configure below. All six tools are read-only and shared cross-origin via <code>bridge/action-bridge.html</code>; this site never signs transactions or asks for wallet keys.</p>
+    <div class="tool-sandbox" id="tool-sandbox" aria-label="Zero-key live tool inspector">
+      <div class="tool-sandbox-head">
+        <span class="mono small"><strong>LIVE TOOL INSPECTOR (NO API KEY)</strong> · Run the real <code>site-actions.js</code> read-only tools directly against today's snapshot</span>
+        <span id="tool-sandbox-meta" class="mono small"></span>
+      </div>
+      <div class="tool-sandbox-btns" role="group" aria-label="Sample live tool probes">
+        <button type="button" class="pill-btn" data-probe="overview">Market Overview</button>
+        <button type="button" class="pill-btn" data-probe="history">14-Day Trend</button>
+        <button type="button" class="pill-btn" data-probe="slippage">$50k Exit Slippage · GRASS</button>
+        <button type="button" class="pill-btn" data-probe="thin">Thin Liquidity &gt;$10M</button>
+      </div>
+      <div id="tool-sandbox-summary" class="tool-sandbox-summary" aria-live="polite">Click any probe above to execute the live browser tool without an API key, or configure your LLM provider below to chat with the 3-agent network.</div>
+      <details id="tool-sandbox-details" class="tool-sandbox-details" hidden>
+        <summary class="mono small">Inspect live JSON tool payload &amp; cross-origin bridge spec</summary>
+        <pre id="tool-sandbox-json" class="mono small"></pre>
+      </details>
+    </div>
     <p id="assistant-status" class="mono small" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still browse the dashboard directly.</p>
     <div id="agent-app">
       <div data-ns-slot="header"></div>

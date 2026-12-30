@@ -6,6 +6,8 @@ import {
   findTokens,
   getTokenProfile,
   compareTokens,
+  estimateExitSlippage,
+  getMarketHistory,
 } from "./depin-data.js";
 
 /**
@@ -119,6 +121,50 @@ export function buildActionDefinitions(extra = {}) {
         },
       },
       execute: (args) => compareTokens(args),
+    },
+    {
+      name: "estimate_exit_slippage",
+      description: "Estimate constant-product AMM price impact and top-10 wallet concentration risk for exiting a given USD trade size in a Solana DePIN token using its daily DEX liquidity.",
+      effect: "read",
+      ...extra,
+      inputSchema: {
+        type: "object",
+        additionalProperties: false,
+        required: ["query", "trade_size_usd"],
+        properties: {
+          query: {
+            type: "string",
+            minLength: 1,
+            description: "Token name, symbol, CoinGecko id or Solana mint address (e.g. GRASS, RENDER, HNT).",
+          },
+          trade_size_usd: {
+            type: "number",
+            minimum: 1,
+            maximum: 100000000,
+            description: "Hypothetical exit trade size in USD (e.g. 50000 for $50k).",
+          },
+        },
+      },
+      execute: (args) => estimateExitSlippage(args),
+    },
+    {
+      name: "get_market_history",
+      description: "Read multi-day Solana DePIN market history (2 to 90 days): daily total DePIN market cap, Solana-native DePIN market cap, Solana share %, and period deltas.",
+      effect: "read",
+      ...extra,
+      inputSchema: {
+        type: "object",
+        additionalProperties: false,
+        properties: {
+          days: {
+            type: "integer",
+            minimum: 2,
+            maximum: 90,
+            description: "Number of recent daily snapshots to return (2 to 90). Defaults to 14.",
+          },
+        },
+      },
+      execute: (args) => getMarketHistory(args),
     },
   ];
 }

@@ -2,7 +2,9 @@
 // Works both in the browser (page and action bridge) and in Node tests.
 
 const DATA_URL = new URL("./data/latest.json", import.meta.url);
+const HISTORY_URL = new URL("./data/history.json", import.meta.url);
 let cachedData = null;
+let cachedHistory = null;
 
 /**
  * Load the daily snapshot JSON once and cache it for this tab/process.
@@ -27,10 +29,33 @@ export async function loadSnapshot() {
 }
 
 /**
- * Allow tests to clear the cached snapshot.
+ * Load the daily history JSON once and cache it for this tab/process.
+ *
+ * :return: Parsed history object from docs/data/history.json.
+ */
+export async function loadHistory() {
+  if (cachedHistory) {
+    return cachedHistory;
+  }
+  if (HISTORY_URL.protocol === "file:") {
+    const { readFile } = await import("node:fs/promises");
+    cachedHistory = JSON.parse(await readFile(HISTORY_URL, "utf8"));
+    return cachedHistory;
+  }
+  const res = await fetch(HISTORY_URL.href);
+  if (!res.ok) {
+    throw new Error(`Could not load market history (${res.status}).`);
+  }
+  cachedHistory = await res.json();
+  return cachedHistory;
+}
+
+/**
+ * Allow tests to clear the cached snapshot and history.
  */
 export function resetSnapshotCache() {
   cachedData = null;
+  cachedHistory = null;
 }
 
 function round(num, digits = 4) {
@@ -292,5 +317,118 @@ export async function compareTokens(args = {}) {
     generated_at: d.generated_at,
     compared: found,
     not_found: notFound,
+  };
+}
+
+/**
+ * Estimate constant-product AMM exit price impact and concentration risk for a USD trade size.
+ */
+export async function estimateExitSlippage(args = {}) {
+  const query = typeof args.query === "string" ? args.query.trim() : "";
+  const tradeSize = Number(args.trade_size_usd);
+  if (!query) {
+    return { ok: false, reason: "Provide a token name, symbol, CoinGecko id or Solana mint address." };
+  }
+  if (!Number.isFinite(tradeSize) || tradeSize <= 0 || tradeSize > 100_000_000) {
+    return { ok: false, reason: "Provide a positive trade_size_usd between 1 and 100,000,000." };
+  }
+  const d = await loadSnapshot();
+  const tokens = Array.isArray(d.tokens) ? d.tokens : [];
+  const match = findTokenMatch(tokens, query);
+  if (!match) {
+    return { ok: false, reason: `No token matching "${query}" was found in the Solana DePIN Pulse dataset.` };
+  }
+  const totalLiq = typeof match.liquidity_usd === "number" && match.liquidity_usd > 0 ? match.liquidity_usd : 0;
+  if (totalLiq <= 0) {
+    return {
+      ok: false,
+      reason: `${match.name} (${match.symbol}) has no tracked Solana DEX liquidity in the current daily snapshot.`,
+    };
+  }
+
+  const dexMap = match.dex_liquidity && typeof match.dex_liquidity === "object" ? match.dex_liquidity : {};
+  const topDexName = match.top_dex || Object.keys(dexMap)[0] || null;
+  const topDexLiq = topDexName && typeof dexMap[topDexName] === "number" && dexMap[topDexName] > 0
+    ? dexMap[topDexName]
+    : (typeof match.top_dex_share === "number" ? totalLiq * match.top_dex_share : totalLiq);
+
+  // Constant-product AMM approximation: half of TVL is quote-side depth, so impact ~ dx / (TVL + dx)
+  const impactAllDexPct = (tradeSize / (totalLiq + tradeSize)) * 100;
+  const impactTopDexPct = (tradeSize / (topDexLiq + tradeSize)) * 100;
+  const liqToTradeRatio = totalLiq / tradeSize;
+
+  const top10 = typeof match.top10_pct === "number" ? match.top10_pct : null;
+  let concentrationRisk = "UNKNOWN";
+  if (top10 !== null) {
+    concentrationRisk = top10 >= 75 ? "EXTREME" : top10 >= 55 ? "HIGH" : top10 >= 35 ? "MODERATE" : "LOW";
+  }
+
+  let exitRiskGrade = "LOW";
+  if (impactAllDexPct >= 10 || liqToTradeRatio < 5) {
+    exitRiskGrade = "CRITICAL";
+  } else if (impactAllDexPct >= 3 || (top10 !== null && top10 >= 70)) {
+    exitRiskGrade = "HIGH";
+  } else if (impactAllDexPct >= 1 || (top10 !== null && top10 >= 50)) {
+    exitRiskGrade = "MODERATE";
+  }
+
+  return {
+    ok: true,
+    generated_at: d.generated_at,
+    token: compactToken(match),
+    trade_size_usd: round(tradeSize, 2),
+    total_solana_dex_liquidity_usd: round(totalLiq, 2),
+    top_dex: topDexName,
+    top_dex_liquidity_usd: round(topDexLiq, 2),
+    est_impact_all_dex_pct: round(impactAllDexPct, 3),
+    est_impact_top_dex_pct: round(impactTopDexPct, 3),
+    liquidity_to_trade_ratio: round(liqToTradeRatio, 2),
+    concentration_risk: concentrationRisk,
+    exit_risk_grade: exitRiskGrade,
+    methodology: "Constant-product AMM approximation from daily snapshot Solana DEX TVL (dx / (TVL + dx)); informational only, not a live execution quote.",
+  };
+}
+
+/**
+ * Return multi-day Solana DePIN market history and period deltas from docs/data/history.json.
+ */
+export async function getMarketHistory(args = {}) {
+  const rawDays = args.days !== undefined ? Number(args.days) : 14;
+  if (!Number.isFinite(rawDays) || rawDays < 2 || rawDays > 90) {
+    return { ok: false, reason: "Provide days between 2 and 90." };
+  }
+  const days = Math.floor(rawDays);
+  const h = await loadHistory();
+  const all = Array.isArray(h.snapshots) ? h.snapshots : [];
+  if (all.length === 0) {
+    return { ok: false, reason: "Market history is currently empty." };
+  }
+  const slice = all.slice(-days);
+  const first = slice[0];
+  const last = slice[slice.length - 1];
+  const depinChgPct = first.depin_mcap > 0 ? ((last.depin_mcap - first.depin_mcap) / first.depin_mcap) * 100 : null;
+  const solChgPct = first.solana_depin_mcap > 0 ? ((last.solana_depin_mcap - first.solana_depin_mcap) / first.solana_depin_mcap) * 100 : null;
+  const shareDeltaPp = (typeof last.solana_share === "number" && typeof first.solana_share === "number")
+    ? last.solana_share - first.solana_share
+    : null;
+  const shares = slice.map((s) => s.solana_share).filter((v) => typeof v === "number" && Number.isFinite(v));
+
+  return {
+    ok: true,
+    start_date: first.date,
+    end_date: last.date,
+    days_returned: slice.length,
+    total_available_days: all.length,
+    depin_mcap_change_pct: round(depinChgPct, 2),
+    solana_depin_mcap_change_pct: round(solChgPct, 2),
+    solana_share_change_pp: round(shareDeltaPp, 3),
+    min_solana_share_pct: shares.length ? round(Math.min(...shares), 3) : null,
+    max_solana_share_pct: shares.length ? round(Math.max(...shares), 3) : null,
+    snapshots: slice.map((s) => ({
+      date: s.date,
+      depin_mcap_usd: round(s.depin_mcap, 2),
+      solana_depin_mcap_usd: round(s.solana_depin_mcap, 2),
+      solana_share_pct: round(s.solana_share, 3),
+    })),
   };
 }

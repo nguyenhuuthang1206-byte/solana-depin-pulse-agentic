@@ -1,10 +1,10 @@
 {
   "metadata": {
-    "description": "Ask about Solana DePIN market share, sector performance, thin DEX liquidity, holder concentration, individual token profiles, and side-by-side token comparisons from the daily dataset.",
+    "description": "Multi-agent Solana DePIN analyst: market share, multi-day history trends, DEX exit slippage estimates, thin liquidity screening, holder concentration, token profiles, and comparisons.",
     "sample_queries": [
-      "What share of total DePIN market cap is Solana-native today, and which sector held up best over 7 days?",
+      "What share of total DePIN market cap is Solana-native today, and how did it trend over the last 14 days?",
+      "Estimate the exit slippage and concentration risk of selling $50,000 of Grass on Solana DEXes.",
       "Find the 5 Solana-native DePIN tokens with the thinnest DEX liquidity relative to market cap (above $10M market cap).",
-      "Show me the full liquidity and holder concentration profile for Grass.",
       "Compare Render, Helium, and io.net on market cap, Solana DEX liquidity, and top-10 holder concentration.",
       "Can you swap 10 SOL into RENDER or predict next week's price?"
     ]
@@ -27,13 +27,13 @@
     {
       "name": "depin_pulse_analyst",
       "function": {
-        "description": "Answers factual questions about Solana DePIN tokens, market share, sector breakdown, DEX liquidity depth, top-10 wallet concentration, and side-by-side comparisons using Solana DePIN Pulse's daily snapshot.",
+        "description": "Front coordinator for Solana DePIN Pulse. Routes exit-liquidity/slippage/whale-risk audits to exit_liquidity_auditor and multi-day trend/sector/comparison queries to market_trend_analyst, or calls website_* tools directly.",
         "parameters": {
           "type": "object",
           "properties": {
             "request": {
               "type": "string",
-              "description": "The market or token question in plain language."
+              "description": "The market, trend, liquidity, or exit-risk question in plain language."
             }
           },
           "required": [
@@ -41,7 +41,50 @@
           ]
         }
       },
-      "instructions": "\nYou are the analytics assistant on {site_name}, a daily tracker of DePIN tokens on Solana.\n{grounding_rules}\nHow to work:\n- For market totals, Solana share, weekly highlights, or sector summaries, call website_get_market_overview.\n- For screening, filtering, or ranking tokens (such as thinnest liquidity-to-market-cap ratio, highest top-10 holder concentration, or top gainers/losers in a sector), call website_find_tokens.\n- For a deep dive into one token (price, DEX venue breakdown, holders, mint), call website_get_token_profile.\n- For comparing 2 to 5 tokens side by side, call website_compare_tokens.\n- Always mention that figures are from a daily snapshot and are informational only, not financial advice.\n{cruse_rules}\n",
+      "instructions": "\nYou are the lead analytics coordinator on {site_name}, a daily tracker of DePIN tokens on Solana.\n{grounding_rules}\nHow to work:\n- For quick single-tool lookups, call the matching website_* tool directly (website_get_market_overview, website_get_market_history, website_find_tokens, website_get_token_profile, website_compare_tokens, website_estimate_exit_slippage).\n- For deep exit-liquidity or whale-concentration risk audits (slippage for a USD trade size, thin liquidity screening, top-10 wallet risk), delegate to exit_liquidity_auditor.\n- For multi-day Solana share trends, sector rotation, or multi-token benchmark tables, delegate to market_trend_analyst.\n- Always mention that figures come from a daily snapshot and are informational only, not financial advice.\n{cruse_rules}\n",
+      "tools": [
+        "exit_liquidity_auditor",
+        "market_trend_analyst"
+      ]
+    },
+    {
+      "name": "exit_liquidity_auditor",
+      "function": {
+        "description": "Specialist sub-agent that audits DEX exit slippage for a USD trade size, screens thin-liquidity tokens, and inspects top-10 wallet concentration.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Exit slippage, thin liquidity, or concentration audit request."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "\nYou are the exit-liquidity and holder-concentration specialist on {site_name}.\n{grounding_rules}\nUse website_estimate_exit_slippage for USD exit impact and risk grades, website_find_tokens for thin liquidity/high top-10 screens, and website_get_token_profile for full DEX venue breakdowns. Clearly state that slippage is a constant-product AMM estimate from daily DEX TVL, not a live quote.\n",
+      "tools": []
+    },
+    {
+      "name": "market_trend_analyst",
+      "function": {
+        "description": "Specialist sub-agent that analyzes daily DePIN market share, multi-day history trends, sector performance, and side-by-side token comparisons.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Market overview, multi-day trend, sector, or token comparison request."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "\nYou are the market structure and trend specialist on {site_name}.\n{grounding_rules}\nUse website_get_market_overview for current totals and sectors, website_get_market_history for multi-day Solana share and market cap trends, and website_compare_tokens for 2-to-5 token side-by-side tables.\n",
       "tools": []
     }
   ]

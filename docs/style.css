@@ -495,3 +495,11 @@ pre { background: var(--panel2); border: 1px solid var(--line); border-radius: 8
 
 main{display:contents}
 .ic-search::before{content:"\2315"}
+.tool-sandbox{margin:16px 0 20px;padding:14px 16px;border:1px solid var(--line,rgba(128,128,128,.25));border-radius:12px;background:var(--panel,rgba(128,128,128,.06))}
+.tool-sandbox-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:10px;opacity:.9}
+.tool-sandbox-btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tool-sandbox .pill-btn{appearance:none;border:1px solid var(--line,rgba(128,128,128,.35));background:transparent;color:inherit;padding:6px 12px;border-radius:999px;font-size:.84rem;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
+.tool-sandbox .pill-btn:hover,.tool-sandbox .pill-btn.is-active{background:var(--accent,#0B5ED7);border-color:var(--accent,#0B5ED7);color:#fff}
+.tool-sandbox-summary{font-size:.92rem;line-height:1.5;margin-bottom:6px}
+.tool-sandbox-details summary{cursor:pointer;opacity:.85;margin-top:4px}
+.tool-sandbox-details pre{margin:8px 0 0;padding:10px 12px;border-radius:8px;background:rgba(0,0,0,.22);overflow:auto;max-height:260px;font-size:.76rem;line-height:1.4}

@@ -12,7 +12,8 @@ turns that dashboard into an **open agentic website** following the
 - people can still read every page as before, with no key and no assistant;
 - or ask the built-in analyst in plain language ("which native tokens have the thinnest DEX liquidity above $10M?"),
   using **their own** LLM provider and key, which never leaves their browser except to that provider;
-- and **other agent websites** can call the same four read-only market tools across origins through the action bridge.
+- and **other agent websites** can call all **six** read-only market & exit-risk tools across origins through the action bridge;
+- plus a **Zero-Key Live Tool Inspector** right in the assistant section lets visitors and judges run the real browser tools directly against today's snapshot without configuring an API key.
 
 ![Assistant section](docs/img/assistant.png)
 
@@ -26,7 +27,8 @@ other sites, and to anyone screening tokens before they buy — without the site
 | Item | Value |
 |---|---|
 | Network | `solana_depin_pulse` (`docs/solana_depin_pulse.hocon` → `docs/solana_depin_pulse.network.json`) |
-| Front agent | `depin_pulse_analyst` — answers only from tool results, quotes numbers with units and the snapshot time, declines trading or price prediction |
+| Front agent | `depin_pulse_analyst` — coordinates queries, delegates exit-risk audits to `exit_liquidity_auditor` and multi-day trend/comparison analysis to `market_trend_analyst`, quotes numbers with snapshot timestamps, and declines trading or price prediction |
+| Specialist sub-agents | `exit_liquidity_auditor` (AMM exit slippage, thin DEX liquidity, top-10 whale concentration) · `market_trend_analyst` (daily share, 14–90d history trends, sector rotation, token comparisons) |
 | Runtime | the specification's browser runtime in `docs/runtime/`, unmodified |
 | LLM | bring your own key: Otari, OpenRouter, any OpenAI-compatible endpoint, or a local model |
 
@@ -37,8 +39,10 @@ other sites, and to anyone screening tokens before they buy — without the site
 | `website_find_tokens` | tokens filtered and ranked by sector, native status, minimum market cap, maximum liquidity-to-market-cap, top-10 concentration |
 | `website_get_token_profile` | one token: price, market cap, FDV, 24h/7d/30d, ATH, DEX liquidity by venue, holders, top-10 share, mint |
 | `website_compare_tokens` | 2–5 tokens side by side |
+| `website_estimate_exit_slippage` | constant-product AMM price impact for a USD exit size (all Solana DEXes & top venue), liquidity-to-trade ratio, top-10 concentration risk tier, and exit risk grade |
+| `website_get_market_history` | 2–90 days of daily DePIN market cap, Solana-native share %, period delta, and min/max range |
 
-The same four tools are shared with any origin through `docs/bridge/bridge-actions.js` (`callerOrigins: ["*"]`),
+All six tools are shared with any origin through `docs/bridge/bridge-actions.js` (`callerOrigins: ["*"]`),
 because every figure they return is already public on the dashboard. Nothing on the site can sign, trade or write.
 
 ### Call it from another agentic site

@@ -70,9 +70,18 @@ test("network config passes runtime validator and stays under prompt budget", as
   const spec = loaded.network.getAgentSpec("depin_pulse_analyst");
   const table = await buildToolTable(ctx, spec, [], null);
 
-  for (const name of ["get_market_overview", "find_tokens", "get_token_profile", "compare_tokens"]) {
+  for (const name of [
+    "get_market_overview",
+    "find_tokens",
+    "get_token_profile",
+    "compare_tokens",
+    "estimate_exit_slippage",
+    "get_market_history",
+  ]) {
     assert.ok(table.toolByName.has(`website_${name}`), `Missing tool website_${name}`);
   }
+  assert.ok(loaded.network.getAgentSpec("exit_liquidity_auditor"), "Missing exit_liquidity_auditor sub-agent");
+  assert.ok(loaded.network.getAgentSpec("market_trend_analyst"), "Missing market_trend_analyst sub-agent");
 
   const promptSize = (spec.instructions || "").length + JSON.stringify([...table.toolByName.values()]).length;
   assert.ok(promptSize <= CALL_BUDGET, `Prompt + tools (${promptSize} chars) exceeds ${CALL_BUDGET}`);
@@ -133,10 +142,41 @@ test("website_compare_tokens compares multiple tokens and refuses fewer than 2",
   assert.equal(bad.ok, false);
 });
 
-test("bridge shares all four read-only actions publicly with callerOrigins ['*']", async () => {
+test("website_estimate_exit_slippage computes AMM impact and rejects invalid trade size", async () => {
+  const registry = await makeRegistry(registerSiteActions);
+  const res = await runAction(registry, "estimate_exit_slippage", { query: "Grass", trade_size_usd: 50000 });
+  assert.equal(res.ok, true);
+  assert.equal(res.token.symbol, "GRASS");
+  assert.ok(res.est_impact_all_dex_pct > 0 && res.est_impact_all_dex_pct < 100);
+  assert.ok(res.est_impact_top_dex_pct >= res.est_impact_all_dex_pct);
+  assert.ok(["LOW", "MODERATE", "HIGH", "CRITICAL"].includes(res.exit_risk_grade));
+
+  await assert.rejects(
+    () => runAction(registry, "estimate_exit_slippage", { query: "Grass", trade_size_usd: -10 }),
+    /Invalid arguments\.trade_size_usd/,
+  );
+  const missing = await runAction(registry, "estimate_exit_slippage", { query: "NOT_A_REAL_TOKEN", trade_size_usd: 10000 });
+  assert.equal(missing.ok, false);
+});
+
+test("website_get_market_history returns multi-day Solana share trend", async () => {
+  const registry = await makeRegistry(registerSiteActions);
+  const res = await runAction(registry, "get_market_history", { days: 14 });
+  assert.equal(res.ok, true);
+  assert.ok(res.days_returned >= 2 && res.days_returned <= 14);
+  assert.ok(Array.isArray(res.snapshots) && res.snapshots.length === res.days_returned);
+  assert.ok(typeof res.solana_share_change_pp === "number");
+
+  await assert.rejects(
+    () => runAction(registry, "get_market_history", { days: 1 }),
+    /Invalid arguments\.days/,
+  );
+});
+
+test("bridge shares all six read-only actions publicly with callerOrigins ['*']", async () => {
   const captured = [];
   registerBridgeActions({ register: (def) => captured.push(def) });
-  assert.equal(captured.length, 4);
+  assert.equal(captured.length, 6);
   for (const def of captured) {
     assert.equal(def.effect, "read");
     assert.equal(def.availability, "bridge");
@@ -145,6 +185,8 @@ test("bridge shares all four read-only actions publicly with callerOrigins ['*']
   const registry = await makeRegistry(registerBridgeActions);
   const overview = await runAction(registry, "get_market_overview", {});
   assert.equal(overview.ok, true);
+  const slip = await runAction(registry, "estimate_exit_slippage", { query: "Grass", trade_size_usd: 25000 });
+  assert.equal(slip.ok, true);
 });
 
 test("front agent runs end-to-end with scripted model calling website_get_market_overview", async () => {
@@ -162,4 +204,19 @@ test("front agent runs end-to-end with scripted model calling website_get_market
   assert.equal(toolResults.length, 1);
   assert.equal(toolResults[0].status, "succeeded");
   assert.equal(toolResults[0].result.ok, true);
+});
+
+test("front agent delegates exit-slippage audit to exit_liquidity_auditor sub-agent", async () => {
+  const loaded = await loadBundle();
+  const registry = await makeRegistry(registerSiteActions);
+  const model = new ScriptedModel([
+    { tool: "exit_liquidity_auditor", arguments: { request: "Estimate $50,000 exit slippage for Grass." } },
+    { tool: "website_estimate_exit_slippage", arguments: { query: "Grass", trade_size_usd: 50000 } },
+    { text: "GRASS $50k exit impact audited from daily Solana DEX TVL." },
+    { text: "Delegated audit complete: GRASS $50k exit impact and concentration risk reported." },
+  ]);
+  const ctx = makeContext(loaded, registry, model);
+  const out = await runAgent(ctx, "depin_pulse_analyst", "Audit $50k exit slippage for Grass", 0);
+  const replyText = typeof out === "string" ? out : (out?.text || out?.content || JSON.stringify(out));
+  assert.ok(replyText.includes("GRASS"), `Unexpected multi-agent reply: ${replyText}`);
 });
