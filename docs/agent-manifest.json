@@ -27,11 +27,15 @@
     "mock": false,
     "byok_router": "https://api.otari.ai/api/v1"
   },
-  "allowed_peers": [],
+  "allowed_peers": [
+    "https://labs.ecosy.pro",
+    "https://ghea12.github.io",
+    "https://deadline-desk-agent.pages.dev"
+  ],
   "peer_policy": {
-    "mode": "closed",
+    "mode": "allowlist",
     "deny_origins": [],
-    "note": "Read-only multi-agent analytics network. Runs local market & exit-risk queries on this page and shares all six public read actions with other agent websites through the action bridge."
+    "note": "Read-only multi-agent analytics network. Shares six public read actions via the action bridge and optionally calls three allowlisted peer networks (VektorZero Labs for Solana SPL risk telemetry, TrustDesk for agentic site compliance verification, and Deadline Desk for hackathon/grant deadlines) only after explicit visitor consent."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
